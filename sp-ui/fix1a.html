@@ -4652,9 +4652,10 @@ width: 100px;
 
 </style><style>
 /* 1件目 案A：スマホ（699px以下）の横スワイプで、カードの高さを、いちばん長いカードにそろえない。
+   一覧の比較セクションの箱（#list-cards）だけに効かせる（TOPのカードの箱 #top-cards も同じCSSのファイルと横並びのclassを使うので、.cards.swipe では書かない）。
    700〜899px（2枚が並んで見える幅）と900px以上（3列）は今のまま。 */
 @media (max-width: 699px) {
-  .l3m .cards.swipe { align-items: flex-start; }
+  .l3m #list-cards.swipe { align-items: flex-start; }
 }
 
 </style>

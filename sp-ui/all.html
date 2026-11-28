@@ -4652,16 +4652,17 @@ width: 100px;
 
 </style><style>
 /* 1件目 案A：スマホ（699px以下）の横スワイプで、カードの高さを、いちばん長いカードにそろえない。
+   一覧の比較セクションの箱（#list-cards）だけに効かせる（TOPのカードの箱 #top-cards も同じCSSのファイルと横並びのclassを使うので、.cards.swipe では書かない）。
    700〜899px（2枚が並んで見える幅）と900px以上（3列）は今のまま。 */
 @media (max-width: 699px) {
-  .l3m .cards.swipe { align-items: flex-start; }
+  .l3m #list-cards.swipe { align-items: flex-start; }
 }
 
 </style><style>
 /* 1件目 案B（案AのCSSと、fix1_autoheight.js と一緒に使う）：カードの箱の高さを、表示しているカードに合わせたとき、
-   ほかの（背の高い）カードの下の部分を箱の中で隠す。縦のスクロールは、今までどおりページが動く。 */
+   ほかの（背の高い）カードの下の部分を箱の中で隠す。縦のスクロールは、今までどおりページが動く。一覧の箱（#list-cards）だけ。 */
 @media (max-width: 699px) {
-  .l3m .cards.swipe { overflow-y: hidden; }
+  .l3m #list-cards.swipe { overflow-y: hidden; }
 }
 
 </style><style>
@@ -5683,11 +5684,13 @@ html[dir="rtl"] .collection-filter__item--count {
    - 高さを変えるのは、横のスクロールが止まったとき、カードを描き直したとき（3問の答え）、カードの中身の高さが変わったとき（画像・文字の読み込み、画面の向き）。
    - 見ている場所を動かさない：高さを変えるとき、箱の中ほどが画面の中ほどより上にあれば（3問など箱より下を見ているとき、カードの下の方を見ているとき）箱の下端を、
      そうでなければ（カードの上の方を見ているとき）箱の上端を、画面の同じ位置に保つ。ブラウザの自動の位置の補正（overflow-anchor）が入っても入らなくても、同じ結果にする（補正の有無はブラウザと版で違う）。
-   - 700px以上では何もしない（高さの指定を外す）。 */
+   - 700px以上では何もしない（高さの指定を外す）。
+   - 2回読み込まれても、監視を重ねない。テーマの編集画面でセクションを外したときは、古い箱の監視を外す（読み込み直したときに付け直す）。 */
 (function () {
-  if (!window.matchMedia) return;
+  if (!window.matchMedia || window.L3M_FIT_ON) return;
+  window.L3M_FIT_ON = true;
   var MQ = window.matchMedia('(max-width: 699px)');
-  var timer = 0, raf = 0, ro = null, watched = null;
+  var timer = 0, raf = 0, ro = null, mo = null, watched = null;
 
   function box() { return document.getElementById('list-cards'); }
 
@@ -5719,6 +5722,8 @@ html[dir="rtl"] .collection-filter__item--count {
 
   function soon() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fit(); }); }
 
+  function onScroll() { clearTimeout(timer); timer = setTimeout(fit, 150); }
+
   function watchCards() {
     var b = box();
     if (!b || !ro) return;
@@ -5731,19 +5736,33 @@ html[dir="rtl"] .collection-filter__item--count {
     if (!b) return;
     if (!ro && window.ResizeObserver) ro = new ResizeObserver(soon);
     if (watched !== b) {
+      if (mo) mo.disconnect();
       watched = b;
-      b.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(fit, 150); }, { passive: true });
+      b.addEventListener('scroll', onScroll, { passive: true });
       b.addEventListener('scrollend', fit);
-      new MutationObserver(function () { watchCards(); soon(); }).observe(b, { childList: true });
+      mo = new MutationObserver(function () { watchCards(); soon(); });
+      mo.observe(b, { childList: true });
     }
     watchCards();
     fit();
+  }
+
+  function unwatch() {
+    if (watched) { watched.removeEventListener('scroll', onScroll); watched.removeEventListener('scrollend', fit); }
+    if (mo) mo.disconnect();
+    if (ro) ro.disconnect();
+    clearTimeout(timer);
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    mo = null; watched = null;
   }
 
   if (MQ.addEventListener) MQ.addEventListener('change', fit);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch, { once: true });
   else watch();
   document.addEventListener('shopify:section:load', function () { setTimeout(watch, 0); });
+  document.addEventListener('shopify:section:unload', function (e) {
+    if (watched && e.target && e.target.contains && e.target.contains(watched)) unwatch();
+  });
 })();
 
 </script><script id="mk-nav-guard">
