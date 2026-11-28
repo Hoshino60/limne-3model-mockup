@@ -4,53 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>【見本】マットレス一覧の比較セクションのスマホのUIの改善案</title>
+<title>【見本】マットレス一覧の変更：変えた所</title>
 <style>
-  body { margin: 0; padding: 0 20px 40px; font: 14px/1.8 "Yu Gothic", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; color: #2f2629; background: #fff; max-width: 920px; }
-  .bar { background: #b00000; color: #fff; padding: 6px 12px; font-weight: 600; margin: 0 -20px 14px; }
-  h1 { font-size: 18px; line-height: 1.5; margin: 0 0 8px; }
-  h2 { font-size: 15px; margin: 22px 0 4px; }
-  ol, ul { margin: 4px 0; padding-left: 1.4em; }
-  li { margin: 3px 0; }
-  .note { color: #6f6368; font-size: 13px; margin: 4px 0; }
-  a { color: #524349; }
-  .tag { display: inline-block; font-size: 12px; color: #fff; background: #524349; border-radius: 2px; padding: 0 6px; margin-left: 6px; }
+  body { margin: 0; font: 13px/1.6 "Yu Gothic", "Hiragino Sans", sans-serif; color: #2f2629; background: #efeae6; }
+  header { background: #fff; border-bottom: 1px solid #d8d0c9; padding: 8px 12px; }
+  h1 { font-size: 14px; margin: 0 0 4px; }
+  h1 span { color: #b00000; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 8px 0 0; }
+  button, .open { font: inherit; padding: 3px 8px; border: 1px solid #8f7f85; border-radius: 4px; background: #fff; color: #2f2629; cursor: pointer; text-decoration: none; }
+  button:hover { background: #f6f2ee; }
+  .chg { margin: 8px 0 0; padding: 6px 10px; background: #fff6f6; border: 2px solid #e00000; border-radius: 4px; max-width: 760px; }
+  .chg b { color: #b00000; }
+  .chg ol { margin: 2px 0 0; padding-left: 1.6em; }
+  .chg li { margin: 0; }
+  main { padding: 12px; }
+  iframe { width: 390px; max-width: 100%; height: 86vh; min-height: 520px; border: 1px solid #b9b0aa; background: #fff; display: block; }
 </style>
 </head>
 <body>
-<div class="bar">【見本】改善案の見本です（実際のサイトではありません）</div>
-<h1>マットレス一覧の比較セクション（3つのマットレスの選び方）：スマホのUIの改善案</h1>
-<p class="note">対象：マットレス一覧 https://limne.jp/collections/mattress の「3つのマットレスの選び方」。2026-11-28時点のページに、改善案を入れた見本です。3問・タブ・比較表の開閉は、実際のページと同じに動きます。商品一覧の写真は省いています。リンクを押しても、ほかのページへは移りません。</p>
-
-<h2>改善案の3件</h2>
-<ol>
-  <li>スマホで横に並べたカードの、ボタンの下の空白（いちばん長いカードの高さに、ほかのカードが引き伸ばされている）</li>
-  <li>「3問で選ぶ」の結果が伝わりにくい（答える前の文が、すぐ下に結果と商品ページへのボタンが出ることを伝えていない。商品ページへのボタンの枠が薄い）</li>
-  <li>押せるもの・押せないものの見分け（カードの仕様の札がタブと同じ見た目。「比較表を開く」に開閉の印が無い）</li>
-</ol>
-
-<h2>今と改善案を並べて見る</h2>
-<p class="note">左右とも、スマホの幅（390px）で表示します。上のボタンで、両方を同じ場所へ動かしたり、3問に答えたりできます。パソコンの画面で見てください。</p>
-<ul>
-  <li><a href="compare.html?l=before&amp;r=all">今 と 改善案をすべて入れた表示</a><span class="tag">まずはここ</span></li>
-  <li><a href="compare.html?l=before&amp;r=fix1b">1件目：今 と 案B（おすすめ。箱の高さを、表示しているカードに合わせる）</a></li>
-  <li><a href="compare.html?l=fix1a&amp;r=fix1c">1件目：案A（カードの高さをそろえない） と 案C（ボタンをカードの下端にそろえる）</a></li>
-  <li><a href="compare.html?l=before_promooff&amp;r=fix1b_promooff">1件目：12/1以降（期間限定価格が終わった後）の 今 と 案B</a></li>
-  <li><a href="compare.html?l=before&amp;r=fix2">2件目：今 と 案（3問の結果の文言と、商品ページのボタンの枠）</a></li>
-  <li><a href="compare.html?l=before&amp;r=fix3">3件目：今 と 案（仕様の札と、「比較表を開く」の開閉の印）</a></li>
-</ul>
-
-<h2>1つずつ見る</h2>
-<p class="note">スマホで開くと、実際のスマホの表示と同じ並びになります。</p>
-<ul>
-  <li><a href="before.html">今の表示（2026-11-28時点）</a></li>
-  <li><a href="all.html">改善案をすべて入れた表示（1件目 案B・2件目・3件目）</a></li>
-  <li><a href="fix1a.html">1件目 案A：カードの高さをそろえない</a></li>
-  <li><a href="fix1b.html">1件目 案B（おすすめ）：箱の高さを、表示しているカードに合わせる</a></li>
-  <li><a href="fix1c.html">1件目 案C：ボタンをカードの下端にそろえる</a></li>
-  <li><a href="fix2.html">2件目：3問の結果の文言と、商品ページのボタンの枠</a></li>
-  <li><a href="fix3.html">3件目：仕様の札と、「比較表を開く」の開閉の印</a></li>
-  <li><a href="before_promooff.html">12/1以降の今の表示</a>／<a href="fix1a_promooff.html">12/1以降の案A</a>／<a href="fix1b_promooff.html">12/1以降の案B</a></li>
-</ul>
+<header>
+  <h1><span>【見本】</span>マットレス一覧の変更をすべて入れた表示（スマホの幅。赤い枠＝変えた所、赤字＝変えた文字。実際のサイトではありません）</h1>
+  <div class="chg"><b>変えた所（12か所）：</b><ol><li>title・meta description（検索結果に出る文）を変える</li><li>h1の最後に「比較」を足す</li><li>新しい節：マットレスの種類（つくり）の違い（カードの前）</li><li>スマホで、カードの下の空きを無くす</li><li>カードの仕様の札の丸い枠と余白をなくす</li><li>新しい案内：選び方がわからない・決めかねている方へ（カードの後）</li><li>「3問で選ぶ」の上の文と、答える前の結果の欄の文を変える</li><li>「○○の商品ページを見る」の枠の線を濃く、1行目を太字に（3問に答えると出る）</li><li>返金保証のリンクの行き先を直す（3問に答えると出る）</li><li>比較表の見出しを変える</li><li>「比較表を開く」の右端に＋（開くと−）</li><li>よくある質問に2問を足す</li></ol></div>
+  <div class="row">
+    <b>見たい所へ</b>
+    <button type="button" data-jump="#mk-meta">title・meta</button>
+    <button type="button" data-jump="#mk-u-h1">h1</button>
+    <button type="button" data-jump="#mk-u-kinds">新しい節</button>
+    <button type="button" data-jump="#mk-u-space" data-end="1">カードの下</button>
+    <button type="button" data-jump="#mk-u-box">新しい案内</button>
+    <button type="button" data-jump="#selector">3問で選ぶ</button>
+    <button type="button" data-ans='{"q1":"R","q2":"S-D","q3":"none"}'>3問に答えた後</button>
+    <button type="button" data-ans='{}'>答える前に戻す</button>
+    <button type="button" data-jump="#mk-u-cmp">比較表</button>
+    <button type="button" data-jump="#mk-u-faq">よくある質問</button>
+    <a class="open" href="unified.html">見本だけを開く（スマホ向け）</a>
+  </div>
+</header>
+<main>
+  <iframe id="f" title="変えた後の表示（変えた所に赤い枠）" src="unified.html"></iframe>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f');
+  function run(fn) { try { fn(f.contentDocument, f.contentWindow); } catch (e) { /* 読み込み中 */ } }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  document.querySelector('header').addEventListener('click', async function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    f.scrollIntoView({ block: 'start' });
+    if (b.dataset.jump) {
+      run(function (d, w) { var el = d.querySelector(b.dataset.jump); if (!el) return; var r = el.getBoundingClientRect(); w.scrollTo(0, (b.dataset.end ? r.bottom - w.innerHeight + 60 : r.top - 10) + w.pageYOffset); });
+    } else if (b.dataset.ans) {
+      var a = JSON.parse(b.dataset.ans);
+      run(function (d) {
+        var rc = d.getElementById('result-controls'), rs = d.getElementById('reset');
+        if (rc && rs && !rc.hidden) rs.click();
+        ['q1', 'q2', 'q3'].forEach(function (k) { if (!(k in a)) return; var i = d.querySelector('#selector-form input[name="' + k + '"][value="' + a[k] + '"]'); if (i) i.click(); });
+      });
+      await wait(500);
+      run(function (d, w) { var el = d.getElementById(Object.keys(a).length ? 'q3-tiles' : 'selector'); if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.pageYOffset - 10); });
+    }
+  });
+})();
+</script>
 </body>
 </html>
