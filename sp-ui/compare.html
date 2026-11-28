@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>【見本】今と改善案を並べて見る｜マットレス一覧の比較セクションのスマホのUI</title>
+<style>
+  body { margin: 0; font: 13px/1.6 "Yu Gothic", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; color: #2f2629; background: #efeae6; }
+  header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid #d8d0c9; padding: 8px 12px; }
+  h1 { font-size: 14px; margin: 0 0 4px; }
+  h1 span { color: #b00000; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 4px 0; }
+  .row b { font-weight: 600; }
+  button, select { font: inherit; padding: 3px 8px; border: 1px solid #8f7f85; border-radius: 4px; background: #fff; color: #2f2629; cursor: pointer; }
+  button:hover { background: #f6f2ee; }
+  main { display: flex; gap: 16px; padding: 12px; align-items: flex-start; overflow-x: auto; }
+  .col { flex: 0 0 auto; }
+  .lab { font-weight: 600; margin: 0 0 4px; max-width: 390px; }
+  iframe { width: 390px; height: calc(100vh - 175px); min-height: 460px; border: 1px solid #b9b0aa; background: #fff; display: block; }
+  a { color: #524349; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>【見本】</span>今と改善案を並べて見る（左右ともスマホの幅〈390px〉。改善案の見本で、実際のサイトではありません）</h1>
+  <div class="row">
+    <b>左</b><select id="l"></select>
+    <b>右</b><select id="r"></select>
+    <a href="index.html">見本の一覧へ</a>
+  </div>
+  <div class="row">
+    <b>両方を</b>
+    <button type="button" data-tab="R">リッチコイルを表示</button>
+    <button type="button" data-tab="S">スフエアーを表示</button>
+    <button type="button" data-tab="E">エントリーを表示</button>
+    <button type="button" data-cardbottom="1">カードの下の方へ</button>
+    <button type="button" data-jump="#selector">3問で選ぶへ</button>
+    <button type="button" data-ans='{"q1":"R","q2":"S-D","q3":"none"}'>3問に答える（推薦の例）</button>
+    <button type="button" data-ans='{"q1":"none","q2":"S-D","q3":"none"}'>3問に答える（推薦なしの例）</button>
+    <button type="button" data-ans='{}'>答える前に戻す</button>
+    <button type="button" data-jump="section.collapsible">比較表を開くへ</button>
+  </div>
+</header>
+<main>
+  <div class="col"><p class="lab" id="ll"></p><iframe id="fl" title="左の見本"></iframe></div>
+  <div class="col"><p class="lab" id="rl"></p><iframe id="fr" title="右の見本"></iframe></div>
+</main>
+<script>
+(function () {
+  var V = [
+    ['before', '今の表示（2026-11-28時点）'],
+    ['all', '改善案をすべて入れた表示（1件目 案B・2件目・3件目）'],
+    ['fix1a', '1件目 案A：カードの高さをそろえない'],
+    ['fix1b', '1件目 案B（おすすめ）：箱の高さを、表示しているカードに合わせる'],
+    ['fix1c', '1件目 案C：ボタンをカードの下端にそろえる'],
+    ['fix2', '2件目：3問の結果の文言と、商品ページのボタンの枠'],
+    ['fix3', '3件目：仕様の札と、「比較表を開く」の開閉の印'],
+    ['before_promooff', '12/1以降の今の表示'],
+    ['fix1a_promooff', '12/1以降の1件目 案A'],
+    ['fix1b_promooff', '12/1以降の1件目 案B（おすすめ）']
+  ];
+  var NAME = {}; V.forEach(function (v) { NAME[v[0]] = v[1]; });
+  var q = new URLSearchParams(location.search);
+  var sel = { l: q.get('l') in NAME ? q.get('l') : 'before', r: q.get('r') in NAME ? q.get('r') : 'all' };
+  ['l', 'r'].forEach(function (side) {
+    var s = document.getElementById(side);
+    s.innerHTML = V.map(function (v) { return '<option value="' + v[0] + '">' + v[1] + '</option>'; }).join('');
+    s.value = sel[side];
+    s.addEventListener('change', function () { sel[side] = s.value; load(side); keepUrl(); });
+    load(side);
+  });
+  function load(side) {
+    document.getElementById(side + 'l').textContent = (side === 'l' ? '左：' : '右：') + NAME[sel[side]];
+    document.getElementById('f' + side).src = sel[side] + '.html';
+  }
+  function keepUrl() { history.replaceState(null, '', '?l=' + sel.l + '&r=' + sel.r); }
+  function both(fn) {
+    ['fl', 'fr'].forEach(function (id) {
+      var f = document.getElementById(id);
+      try { fn(f.contentDocument, f.contentWindow); } catch (e) { /* 読み込み中 */ }
+    });
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  document.querySelector('header').addEventListener('click', async function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tab) {
+      both(function (d) { var t = d.querySelector('.swipe-tabs button[data-slot="' + b.dataset.tab + '"]'); if (t) t.click(); });
+    } else if (b.dataset.jump) {
+      both(function (d) { var el = d.querySelector(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start' }); });
+    } else if (b.dataset.cardbottom) {
+      both(function (d, w) {
+        var box = d.getElementById('list-cards'); if (!box) return;
+        var best = null, dist = Infinity;
+        [].forEach.call(box.children, function (k) { var x = Math.abs(k.offsetLeft - box.scrollLeft); if (x < dist) { dist = x; best = k; } });
+        var m = best && best.querySelector('.morerow'); if (!m) return;
+        var r = m.getBoundingClientRect();
+        w.scrollTo(0, r.bottom + w.pageYOffset - w.innerHeight + 220);
+      });
+    } else if (b.dataset.ans) {
+      var a = JSON.parse(b.dataset.ans);
+      both(function (d) {
+        var rc = d.getElementById('result-controls'), rs = d.getElementById('reset');
+        if (rc && rs && !rc.hidden) rs.click();
+        ['q1', 'q2', 'q3'].forEach(function (k) {
+          if (!(k in a)) return;
+          var i = d.querySelector('#selector-form input[name="' + k + '"][value="' + a[k] + '"]'); if (i) i.click();
+        });
+      });
+      await wait(400);
+      both(function (d) { var el = d.getElementById(Object.keys(a).length ? 'q3-tiles' : 'selector'); if (el) el.scrollIntoView({ block: 'start' }); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
