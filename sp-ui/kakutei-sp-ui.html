@@ -5047,7 +5047,7 @@ div:has( > svg[id="effectiveAppsScrollToTopBtn"])::before {
   <div class="wrap page-width">
   <section class="section" aria-labelledby="cards-heading">
     <h2 id="cards-heading" tabindex="-1">3つのマットレスの選び方</h2>
-    <p class="lead">寝心地のつくりと、お手入れ・サイズ・価格を見比べてください。「詳しく見る」で、つくりと、自分に当てはまるかを確かめられます。</p>
+    <div class="mk-label" id="mk-l-klead">「つくり」を「構造」にした（マットレス一覧の見直しの確認7。赤字が変えた文字）<small>今：寝心地のつくりと、お手入れ・サイズ・価格を見比べてください。「詳しく見る」で、つくりと、自分に当てはまるかを確かめられます。</small></div><p class="lead mk-chg mk-tight">寝心地の<span class="mk-add">構造</span>と、お手入れ・サイズ・価格を見比べてください。「詳しく見る」で、<span class="mk-add">構造</span>と、自分に当てはまるかを確かめられます。</p>
     <p class="tolist"><a href="/collections/mattress#l3m-products" data-anchor="l3m-products">商品一覧へ移動する</a></p>
     <div class="swipe-tabs" data-for="list-cards"></div>
     <div class="cards" id="list-cards"></div>
@@ -6835,7 +6835,7 @@ function couponClaimFor(model, amountYen, originalCouponEligible) {
           + '<div class="sec ng"><h4>合わないことがある方</h4><ul>' + items(cont.ng(c), 'alert') + '</ul></div>'
           + '<div class="pricebox">' + (unavailable ? '' : priceLines(s, c, sizeLabel) + weight) + '</div>'
           + '<p class="guarantee">' + nbFee(esc(cont.guarantee)) + GUARANTEE_COND + '</p>'
-          + '<div class="btnrow">' + btn + '</div><div class="morerow"><button type="button" class="more" data-detail="' + s + '" aria-controls="detail" aria-expanded="' + open + '" aria-label="' + esc(src.name) + 'の詳しい情報（つくり・当てはまるか）">詳しく見る（つくり・当てはまるか）</button></div>'
+          + '<div class="btnrow">' + btn + '</div><div class="morerow"><button type="button" class="more" data-detail="' + s + '" aria-controls="detail" aria-expanded="' + open + '" aria-label="' + esc(src.name) + 'の詳しい情報（構造・当てはまるか）">詳しく見る（構造・当てはまるか）</button></div>'
           + '</article>';
       }).join('');
     }
@@ -6906,7 +6906,7 @@ function couponClaimFor(model, amountYen, originalCouponEligible) {
       box.innerHTML = '<div class="detail-head"><h3 id="detail-title" tabindex="-1">' + esc(name) + 'を詳しく見る</h3><button type="button" id="detail-close" aria-label="' + esc(name) + 'の詳しい情報を閉じる">閉じる</button></div>'
         + (unavailable ? '<p class="na-note">選んだサイズ（' + esc(Q2TEXT[res.q2]) + '）は、このモデルにありません。</p>' : '')
         + '<div class="dgrid">'
-        + '<div class="dblock wide"><h4>' + NUM() + 'つくり</h4><div class="diagram">' + diagram(s, true) + '</div>'
+        + '<div class="dblock wide"><h4>' + NUM() + '構造</h4><div class="diagram">' + diagram(s, true) + '</div>'
         + '<p class="dnote">寝心地（公式の説明' + (isLong ? '。通常のリッチコイル' : '') + '）：「' + cont.feelQ + '」</p></div>'
         + '<div class="dblock wide"><h4>' + NUM() + '自分に当てはまるかを確かめる</h4>'
         + '<p class="dnote" style="margin:0 0 8px">当てはまるものを押してください。サイズと長さは、3問のQ2で選ぶと、選べるかどうかがカードと下の「サイズと幅」に出ます。</p>'
@@ -7392,7 +7392,7 @@ window.addEventListener('click', function (e) {
 /* 変えた所の印：赤い枠（.mk-chg）と短いラベル（.mk-label）、文言は変えた文字だけ赤字（.mk-add）。
    カード・結果の枠は l3m-selector.js が描き直すので、描き直しのたびに付け直す。ページの動き（3問・タブ・開閉）には手を入れない。 */
 (function () {
-  var CFG = [{"kind": "box", "id": "mk-u-space", "tag": "↑ カードの下の空きを無くした<small>カードを並べた枠の高さを、表示しているカードに合わせる。今は、リッチコイル・エントリーのボタンの下が空く<\/small>"}, {"kind": "status", "id": "mk-u-status", "tag": "答える前の文を変えた（赤字が変えた文字）<small>今：3つの質問に答えると、カードと詳細表に反映されます。<\/small>", "new": "答えると、ここに結果と商品ページへのボタンが出ます。", "html": "<span class=\"mk-add\">答えると、ここに結果と商品ページへのボタンが出<\/span>ます。"}, {"kind": "buy", "id": "mk-u-buy", "tag": "ボタンの枠の線を濃く、1行目を太字にした<small>今は、ボタンの地が結果の欄とほぼ同じ色で、枠の線も薄い<\/small>"}, {"kind": "chips", "id": "mk-u-chips", "tag": "↓ 札の丸い枠と余白をなくした<small>今は、選んでいない切り替えと形が似ていて、押せるように見える<\/small>"}, {"kind": "toggle", "id": "mk-u-toggle", "tag": "↓ 右端に＋を足した（開くと−）<small>今は、開閉の印が無い<\/small>"}];
+  var CFG = [{"kind": "box", "id": "mk-u-space", "tag": "↑ カードの下の空きを無くした<small>カードを並べた枠の高さを、表示しているカードに合わせる。今は、リッチコイル・エントリーのボタンの下が空く<\/small>"}, {"kind": "status", "id": "mk-u-status", "tag": "答える前の文を変えた（赤字が変えた文字）<small>今：3つの質問に答えると、カードと詳細表に反映されます。<\/small>", "new": "答えると、ここに結果と商品ページへのボタンが出ます。", "html": "<span class=\"mk-add\">答えると、ここに結果と商品ページへのボタンが出<\/span>ます。"}, {"kind": "buy", "id": "mk-u-buy", "tag": "ボタンの枠の線を濃く、1行目を太字にした<small>今は、ボタンの地が結果の欄とほぼ同じ色で、枠の線も薄い<\/small>"}, {"kind": "chips", "id": "mk-u-chips", "tag": "↓ 札の丸い枠と余白をなくした<small>今は、選んでいない切り替えと形が似ていて、押せるように見える<\/small>"}, {"kind": "toggle", "id": "mk-u-toggle", "tag": "↓ 右端に＋を足した（開くと−）<small>今は、開閉の印が無い<\/small>"}, {"kind": "more", "id": "mk-k-more", "tag": "「つくり」を「構造」にした（マットレス一覧の見直しの確認7。赤字が変えた文字）<small>今：詳しく見る（つくり・当てはまるか）<\/small>", "new": "詳しく見る（構造・当てはまるか）", "html": "詳しく見る（<span class=\"mk-add\">構造<\/span>・当てはまるか）"}, {"kind": "dh4", "id": "mk-k-dh4", "tag": "「つくり」を「構造」にした（マットレス一覧の見直しの確認7。赤字が変えた文字）<small>今：つくり<\/small>", "new": "構造"}];
   function q(s) { return document.querySelector(s); }
   function qa(s) { return [].slice.call(document.querySelectorAll(s)); }
   function norm(s) { return (s || '').replace(/\s+/g, ''); }
@@ -7439,6 +7439,19 @@ window.addEventListener('click', function (e) {
       var b = q('#result-buy'), on = !!(b && b.querySelector('a'));
       if (on) frame([b], true); else unframe([b]);
       label(id, m.tag, on ? b : null, 'before');
+    },
+    more: function (m, id) {
+      qa('#list-cards > .card').forEach(function (c) {
+        var b = c.querySelector('.morerow > button.more'); if (!b) return;
+        if (!b.querySelector('.mk-add')) { if (norm(b.textContent) !== norm(m.new)) return; b.innerHTML = m.html; }
+        frame([b], true); label(id + '-' + c.id, m.tag, b.parentNode, 'before', 'mk-in');
+      });
+    },
+    dh4: function (m, id) {
+      var h = qa('#detail .dblock > h4').filter(function (x) { var n = x.lastChild; return n && ((n.nodeType === 3 && n.nodeValue === m.new) || (n.nodeType === 1 && n.classList.contains('mk-add'))); })[0];
+      if (h && h.lastChild.nodeType === 3) { var s = document.createElement('span'); s.className = 'mk-add'; s.textContent = m.new; h.replaceChild(s, h.lastChild); }
+      if (h) frame([h], true);
+      label(id, m.tag, h || null, 'before', 'mk-in');
     },
     toggle: function (m, id) { var t = q('button.sp-toggle[data-toggle="compare"]'); frame([t], true); label(id, m.tag, t, 'before'); }
   };
